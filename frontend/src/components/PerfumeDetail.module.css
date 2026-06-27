@@ -1,0 +1,320 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 1rem;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.25);
+}
+
+.closeBtn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.closeBtn:hover { background: rgba(0,0,0,0.8); }
+
+.imgWrap {
+  position: relative;
+  height: 300px;
+  overflow: visible;
+  border-radius: 16px 16px 0 0;
+  background: #f5f0ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 24px;
+  box-sizing: border-box;
+}
+
+.img {
+  width: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.badges {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.badge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(155,127,90,0.9);
+  color: #fff;
+}
+.badge.women  { background: rgba(190,100,130,0.9); }
+.badge.men    { background: rgba(60,100,160,0.9); }
+.badge.unisex { background: rgba(80,140,110,0.9); }
+
+.outOfStock {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(192,57,43,0.9);
+  color: #fff;
+}
+.saleBadge {
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: #e74c3c;
+  color: #fff;
+}
+
+.body { padding: 2rem; }
+
+.brand {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #9b7f5a;
+  margin-bottom: 0.35rem;
+}
+
+.name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+/* Rating row */
+.ratingRow { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.75rem; }
+.ratingNum { font-size: 0.9rem; font-weight: 700; color: #f0b429; }
+.reviewCountLabel { font-size: 0.82rem; color: #aaa; }
+
+/* Price */
+.priceRow { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+.price {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #9b7f5a;
+}
+.originalPrice { font-size: 1rem; color: #bbb; text-decoration: line-through; }
+.saveBadge {
+  background: #fdf0f0; color: #e74c3c; font-size: 0.78rem; font-weight: 700;
+  padding: 0.2rem 0.6rem; border-radius: 6px; letter-spacing: 0.04em;
+}
+
+/* CTA row */
+.ctaRow { display: flex; gap: 0.75rem; margin-bottom: 1.5rem; align-items: center; }
+.cartCta {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  background: #1a1a1a;
+  color: #e8d5b7;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.cartCta:hover:not(:disabled) { background: #9b7f5a; }
+.cartCtaDisabled { background: #e0dbd5 !important; color: #aaa !important; cursor: not-allowed; }
+.wishlistCta {
+  width: 44px; height: 44px;
+  border-radius: 8px;
+  border: 1.5px solid #e0dbd5;
+  background: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: all 0.18s;
+  display: flex; align-items: center; justify-content: center;
+  color: #aaa;
+}
+.wishlistCta:hover { border-color: #e74c3c; color: #e74c3c; }
+.wishlistCtaActive { border-color: #e74c3c !important; color: #e74c3c !important; }
+
+.descSection { margin-bottom: 1.5rem; }
+
+.sectionLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bbb;
+  margin-bottom: 0.5rem;
+}
+
+.description {
+  font-size: 0.95rem;
+  color: #555;
+  line-height: 1.75;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #faf9f7;
+  border-radius: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.metaItem { display: flex; flex-direction: column; gap: 0.2rem; }
+
+.metaLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #bbb;
+}
+
+.metaValue {
+  font-size: 0.9rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.inStock  { color: #27ae60 !important; }
+.stockOut { color: #c0392b !important; }
+
+/* Fragrance notes */
+.notesSection { margin-bottom: 1.5rem; }
+.notesGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; background: #faf9f7; border-radius: 10px; padding: 1rem; }
+
+/* Reviews */
+.reviewsSection { margin-top: 2rem; border-top: 1px solid #f0ece8; padding-top: 1.5rem; }
+.reviewsTitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600; color: #1a1a1a;
+  margin-bottom: 1.25rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.reviewsBadge {
+  background: #f5f0ea; color: #9b7f5a;
+  font-size: 0.78rem; font-weight: 600;
+  padding: 0.15rem 0.6rem; border-radius: 20px;
+  font-family: inherit;
+}
+.revLoading { color: #aaa; font-size: 0.88rem; }
+.revEmpty { color: #aaa; font-size: 0.88rem; font-style: italic; margin-bottom: 1.5rem; }
+.reviewsList { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
+.reviewItem {
+  padding: 1rem; background: #faf9f7; border-radius: 10px;
+  border-left: 3px solid #e8d5b7;
+}
+.reviewHeader { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem; }
+.reviewerName { font-weight: 600; font-size: 0.88rem; color: #1a1a1a; }
+.reviewRating { font-size: 0.8rem; font-weight: 700; color: #f0b429; }
+.reviewDate { font-size: 0.74rem; color: #bbb; margin-left: auto; }
+.reviewComment { font-size: 0.88rem; color: #555; line-height: 1.6; }
+
+/* Review form */
+.reviewForm { background: #fff; border: 1.5px solid #f0ece8; border-radius: 12px; padding: 1.5rem; }
+.reviewFormTitle { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 600; color: #1a1a1a; margin-bottom: 1rem; }
+.submitSuccess { background: #f0faf0; color: #27ae60; border-radius: 6px; padding: 0.5rem 0.75rem; font-size: 0.82rem; font-weight: 500; margin-bottom: 1rem; }
+.formRow { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+.formLabel { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: #999; }
+.formInput, .formTextarea {
+  border: 1.5px solid #e0dbd5; border-radius: 8px;
+  padding: 0.6rem 0.85rem; font-size: 0.9rem;
+  color: #2c2c2c; background: #fafafa; outline: none;
+  transition: border-color 0.2s; font-family: inherit;
+  width: 100%; box-sizing: border-box;
+}
+.formInput:focus, .formTextarea:focus { border-color: #9b7f5a; background: #fff; }
+.formTextarea { resize: vertical; }
+.inputErr { border-color: #e74c3c !important; }
+.fieldErr { font-size: 0.74rem; color: #e74c3c; }
+.starSelector { display: flex; gap: 0.2rem; }
+.starBtn {
+  background: none; border: none; font-size: 1.5rem;
+  cursor: pointer; color: #ddd; transition: color 0.15s; padding: 0; line-height: 1;
+}
+.starBtnFilled { color: #f0b429; }
+.submitBtn {
+  padding: 0.7rem 1.75rem; background: #9b7f5a; color: #fff;
+  border: none; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
+  cursor: pointer; transition: background 0.2s;
+}
+.submitBtn:hover:not(:disabled) { background: #7d6347; }
+.submitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.editBtn, .deleteBtn {
+  padding: 0.65rem 1.6rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: none;
+  transition: background 0.2s;
+  cursor: pointer;
+}
+
+.editBtn { background: #9b7f5a; color: #fff; }
+.editBtn:hover { background: #7d6347; }
+
+.deleteBtn { background: #fdf0f0; color: #c0392b; }
+.deleteBtn:hover { background: #fad7d7; }
+
+.signInPrompt {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: #faf9f7;
+  border: 1px dashed #d4c4b0;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.signInPromptText {
+  font-size: 0.88rem;
+  color: #9b8c78;
+  margin: 0;
+}

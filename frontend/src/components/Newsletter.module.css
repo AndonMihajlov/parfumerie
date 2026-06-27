@@ -1,0 +1,107 @@
+.section {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2418 100%);
+  padding: 4rem 2rem;
+  margin-top: 4rem;
+}
+
+.inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.eyebrow {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #9b7f5a;
+  margin-bottom: 0.5rem;
+}
+
+.heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 600;
+  color: #e8d5b7;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.sub {
+  font-size: 0.95rem;
+  color: #9b8c78;
+  line-height: 1.7;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.form { width: 100%; max-width: 500px; }
+
+.inputRow {
+  display: flex;
+  gap: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid #3d3020;
+  background: #111;
+}
+
+.input {
+  flex: 1;
+  padding: 0.85rem 1.25rem;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.92rem;
+  color: #e8d5b7;
+  font-family: inherit;
+}
+.input::placeholder { color: #5d5040; }
+.input:focus { background: rgba(155,127,90,0.06); }
+.inputErr { border-color: #e74c3c !important; }
+
+.btn {
+  padding: 0.85rem 1.75rem;
+  background: #9b7f5a;
+  color: #fff;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+  letter-spacing: 0.04em;
+}
+.btn:hover { background: #c4a97a; }
+
+.errMsg { font-size: 0.78rem; color: #e74c3c; margin-top: 0.5rem; text-align: left; }
+.disclaimer { font-size: 0.72rem; color: #5d5040; margin-top: 0.75rem; }
+
+.successBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem;
+}
+.successIcon {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9b7f5a, #c4a97a);
+  color: #fff;
+  font-size: 1.4rem;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 0.5rem;
+}
+.successMsg { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: #e8d5b7; }
+.successSub { font-size: 0.88rem; color: #9b8c78; }
+
+@media (max-width: 520px) {
+  .inputRow { flex-direction: column; border-radius: 10px; }
+  .btn { border-radius: 0 0 8px 8px; padding: 0.85rem; }
+}

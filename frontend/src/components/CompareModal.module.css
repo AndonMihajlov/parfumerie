@@ -1,0 +1,128 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1200;
+  padding: 1rem;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 32px 80px rgba(0,0,0,0.3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid #f0ece8;
+  flex-shrink: 0;
+}
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.closeBtn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #f5f0ea;
+  color: #555;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.closeBtn:hover { background: #e0d8d0; }
+
+.tableWrap { overflow: auto; flex: 1; padding: 1.5rem 2rem 2rem; }
+
+.table { width: 100%; border-collapse: collapse; }
+
+.rowLabel {
+  width: 120px;
+  padding: 0.75rem 1rem 0.75rem 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #bbb;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.tr:nth-child(even) .cell { background: #faf9f7; }
+.tr { border-bottom: 1px solid #f5f0ea; }
+
+.cell {
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  color: #444;
+  vertical-align: middle;
+  text-align: center;
+  border-left: 1px solid #f0ece8;
+  min-width: 180px;
+  line-height: 1.45;
+}
+
+.img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
+
+.nameRow .cell { padding-bottom: 0.5rem; }
+.brand {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9b7f5a;
+  margin-bottom: 0.2rem;
+}
+.name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.priceVal { font-size: 1.1rem; font-weight: 700; color: #2c2c2c; display: block; }
+.origPrice { font-size: 0.78rem; color: #bbb; text-decoration: line-through; display: block; margin-top: 0.15rem; }
+
+.bestValue { background: #f0faf0 !important; }
+.bestPriceVal { color: #27ae60 !important; }
+.bestTag {
+  display: inline-block;
+  background: #27ae60;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  margin-top: 0.2rem;
+}
+
+.ratingNum { font-size: 0.8rem; font-weight: 600; color: #f0b429; margin-left: 4px; }
+.revCount { font-size: 0.74rem; color: #aaa; }
+
+.inStock  { color: #27ae60; font-weight: 600; }
+.outOfStock { color: #e74c3c; font-weight: 600; }

@@ -1,0 +1,35 @@
+@keyframes shimmer {
+  from { background-position: -400px 0; }
+  to   { background-position:  400px 0; }
+}
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0ece8 25%, #e5dfd8 50%, #f0ece8 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 6px;
+}
+
+.img {
+  width: 100%;
+  height: 220px;
+  border-radius: 0;
+}
+
+.body { padding: 1.2rem 1.4rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; }
+
+.line { height: 12px; }
+.short  { width: 45%; }
+.long   { width: 80%; height: 16px; }
+.medium { width: 65%; }
+
+.footer { display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem; }
+.price { width: 60px; height: 20px; }
+.btn   { width: 80px; height: 30px; border-radius: 8px; }
