@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: andonmihajlov/parfumerie-frontend:latest
+          image: parfumerie-frontend:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 80
           readinessProbe:

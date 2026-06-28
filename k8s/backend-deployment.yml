@@ -17,7 +17,8 @@ spec:
     spec:
       containers:
         - name: backend
-          image: andonmihajlov/parfumerie-backend:latest
+          image: parfumerie-backend:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 5001
           envFrom:
