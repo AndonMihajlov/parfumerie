@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: parfumerie-db
+  namespace: parfumerie
+  labels:
+    app: parfumerie-db
+spec:
+  serviceName: parfumerie-db-service
+  replicas: 1
+  selector:
+    matchLabels:
+      app: parfumerie-db
+  template:
+    metadata:
+      labels:
+        app: parfumerie-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                secretKeyRef:
+                  name: parfumerie-secret
+                  key: POSTGRES_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: parfumerie-secret
+                  key: POSTGRES_USER
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: parfumerie-secret
+                  key: POSTGRES_PASSWORD
+          volumeMounts:
+            - name: parfumerie-db-storage
+              mountPath: /var/lib/postgresql/data
+            - name: init-sql
+              mountPath: /docker-entrypoint-initdb.d
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "parfumerie_user", "-d", "perfume_store"]
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: init-sql
+          configMap:
+            name: parfumerie-db-init
+  volumeClaimTemplates:
+    - metadata:
+        name: parfumerie-db-storage
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi

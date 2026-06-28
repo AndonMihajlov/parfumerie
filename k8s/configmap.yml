@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parfumerie-config
+  namespace: parfumerie
+data:
+  DB_HOST: "parfumerie-db-service"
+  DB_PORT: "5432"
+  DB_NAME: "perfume_store"
+  PORT: "5001"

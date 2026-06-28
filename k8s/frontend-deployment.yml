@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: parfumerie-frontend
+  namespace: parfumerie
+  labels:
+    app: parfumerie-frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: parfumerie-frontend
+  template:
+    metadata:
+      labels:
+        app: parfumerie-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: andonmihajlov/parfumerie-frontend:latest
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5

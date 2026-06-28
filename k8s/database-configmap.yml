@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parfumerie-db-init
+  namespace: parfumerie
+data:
+  init.sql: |
+    DROP TABLE IF EXISTS reviews;
+    DROP TABLE IF EXISTS perfumes;
+    DROP TABLE IF EXISTS users;
+
+    CREATE TABLE users (
+        id            SERIAL PRIMARY KEY,
+        full_name     VARCHAR(255) NOT NULL,
+        email         VARCHAR(255) NOT NULL UNIQUE,
+        password_hash VARCHAR(255) NOT NULL,
+        role          VARCHAR(50)  NOT NULL DEFAULT 'customer',
+        created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE perfumes (
+        id              SERIAL PRIMARY KEY,
+        name            VARCHAR(255)   NOT NULL,
+        brand           VARCHAR(255)   NOT NULL,
+        price           NUMERIC(10, 2) NOT NULL,
+        category        VARCHAR(100)   NOT NULL,
+        description     TEXT,
+        image_url       TEXT,
+        in_stock        BOOLEAN        NOT NULL DEFAULT TRUE,
+        rating          NUMERIC(3, 1)  NOT NULL DEFAULT 4.5,
+        volume_ml       INTEGER        NOT NULL DEFAULT 100,
+        fragrance_notes TEXT,
+        is_on_sale      BOOLEAN        NOT NULL DEFAULT FALSE,
+        original_price  NUMERIC(10, 2),
+        scent_family    VARCHAR(100),
+        created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
+
+    CREATE TABLE reviews (
+        id            SERIAL PRIMARY KEY,
+        perfume_id    INTEGER NOT NULL REFERENCES perfumes(id) ON DELETE CASCADE,
+        reviewer_name VARCHAR(255) NOT NULL,
+        rating        INTEGER NOT NULL CHECK (rating >= 1 AND rating <= 5),
+        comment       TEXT NOT NULL,
+        created_at    TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    );
