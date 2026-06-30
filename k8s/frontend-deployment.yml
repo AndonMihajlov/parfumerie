@@ -19,6 +19,11 @@ spec:
         - name: frontend
           image: parfumerie-frontend:latest
           imagePullPolicy: Never
+          env:
+            - name: BACKEND_HOST
+              value: "parfumerie-backend-service"
+            - name: BACKEND_PORT
+              value: "5001"
           ports:
             - containerPort: 80
           readinessProbe:
